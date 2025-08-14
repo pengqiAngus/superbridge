@@ -23,23 +23,88 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
     domain = "usdc.superbridge.app";
   }
 
-  const config = await bridgeControllerGetBridgeConfigByDomainV4({
-    host: domain,
-  });
-
-  if (!config?.data) {
-    throw new Error("Invalid request");
-  }
-
-  return {
-    props: isPasswordRequiredDto(config.data)
-      ? { ...config.data, host: domain, url: "url.href" }
-      : createInjectedState({
-          dto: config.data,
-          host: domain,
-          url: "url.href",
-        }),
+  // 模拟的默认配置数据
+  const mockConfig = {
+    id: "test-bridge",
+    name: "Test Bridge",
+    isPaid: false,
+    deletedAt: null,
+    tokensId: null,
+    initialFromChainId: 1,
+    initialToChainId: 137,
+    supportsOnRamp: false,
+    chains: [
+      {
+        id: 1,
+        name: "Ethereum",
+        nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+        rpcUrls: { http: ["https://eth-mainnet.alchemyapi.io/v2/your-key"] },
+        testnet: false,
+        solana: false,
+      },
+      {
+        id: 137,
+        name: "Polygon",
+        nativeCurrency: { name: "MATIC", symbol: "MATIC", decimals: 18 },
+        rpcUrls: { http: ["https://polygon-rpc.com"] },
+        testnet: false,
+        solana: false,
+      },
+    ],
+    deployments: [],
+    acrossDomains: [],
+    cctpDomains: [],
+    lzDomains: [],
+    ccipDomains: [],
+    hyperlaneMailboxes: [],
+    opInteropDomains: [],
+    ecoDomains: [],
+    relayDomains: [],
+    signetHosts: [],
+    signetChildren: [],
+    highlightedTokens: [],
+    banner: null,
+    theme: null,
+    defaultRoute: null,
+    links: [],
+    metadata: { gId: "", postHogKey: "", postHogHost: "", sentryDsn: "" },
+    tos: null,
   };
+
+  try {
+    const config = await bridgeControllerGetBridgeConfigByDomainV4({
+      host: domain,
+    });
+
+    // 检查 config 和 config.data 是否存在
+    if (!config || !config.data) {
+      console.error(
+        "Config or config.data is null/undefined for domain:",
+        domain
+      );
+      throw new Error("Invalid request - no config data");
+    }
+
+    return {
+      props: isPasswordRequiredDto(config.data)
+        ? { ...config.data, host: domain, url: "url.href" }
+        : createInjectedState({
+            dto: config.data,
+            host: domain,
+            url: "url.href",
+          }),
+    };
+  } catch (e) {
+    console.error("Error fetching bridge config for domain:", domain, e);
+    // 请求失败时使用模拟配置数据
+    return {
+      props: createInjectedState({
+        dto: mockConfig,
+        host: domain,
+        url: "url.href",
+      }),
+    };
+  }
 };
 
 export const getStaticPaths = () => ({
@@ -51,7 +116,7 @@ export default function IndexRoot(
   props: InjectedState | (PasswordRequiredDto & { host: string; url: string })
 ) {
   const [bridgeConfig, setBridgeConfig] = useState<InjectedState | null>(
-    isPasswordRequiredDto(props) ? null : props
+    props as InjectedState
   );
 
   if (!bridgeConfig) {

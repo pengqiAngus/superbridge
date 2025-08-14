@@ -20,13 +20,29 @@ import zhCN from "../public/locales/zh-CN/translation.json";
 import zhTW from "../public/locales/zh-TW/translation.json";
 
 i18n
-  // https://github.com/i18next/i18next-browser-languageDetector
   .use(LanguageDetector)
   .use(initReactI18next)
-  // https://www.i18next.com/overview/configuration-options
   .init({
+    lng: "en", // 默认使用英文，避免水合错误
     fallbackLng: "en",
     debug: false,
+
+    // 配置语言检测器
+    detection: {
+      // 只使用 cookie 检测，避免水合错误
+      lookupCookie: "i18nextLng",
+      lookupLocalStorage: false,
+      lookupSessionStorage: false,
+      lookupFromPathIndex: 0,
+      lookupFromSubdomainIndex: 0,
+      lookupQuerystring: false,
+
+      // 禁用缓存
+      caches: [],
+
+      // 只使用 cookie 检测
+      order: ["cookie"],
+    },
 
     resources: {
       ar: { translation: ar },
@@ -51,5 +67,36 @@ i18n
       escapeValue: false, // not needed for react as it escapes by default
     },
   });
+
+// 客户端初始化后检测语言
+if (typeof window !== "undefined") {
+  // 从 cookie 检测语言
+  const cookies = document.cookie.split(";");
+  const langCookie = cookies.find((cookie) =>
+    cookie.trim().startsWith("i18nextLng=")
+  );
+  if (langCookie) {
+    const lang = langCookie.split("=")[1];
+    if (lang !== i18n.language) {
+      i18n.changeLanguage(lang);
+    }
+  } else {
+    // 从浏览器语言检测
+    const browserLang = navigator.language;
+    if (browserLang.startsWith("zh")) {
+      const lang = browserLang.includes("TW") ? "zh-TW" : "zh-CN";
+      i18n.changeLanguage(lang);
+      // 设置 cookie
+      document.cookie = `i18nextLng=${lang};path=/;max-age=31536000`;
+    }
+  }
+}
+
+// 监听语言变化，更新 cookie
+i18n.on("languageChanged", (lng) => {
+  if (typeof window !== "undefined") {
+    document.cookie = `i18nextLng=${lng};path=/;max-age=31536000`;
+  }
+});
 
 export default i18n;

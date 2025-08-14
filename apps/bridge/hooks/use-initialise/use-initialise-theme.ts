@@ -55,7 +55,7 @@ function updateTheme(theme: ThemeDto) {
 export const useInitialiseTheme = () => {
   const app = useApp();
   const [themeValues, setThemeValues] = useState<Partial<ThemeDto> | null>(
-    app.theme
+    app?.theme
   );
 
   useEffect(() => {

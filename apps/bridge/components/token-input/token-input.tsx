@@ -122,7 +122,7 @@ export const TokenInput = () => {
                   return;
                 }
               }
-
+              debugger;
               setRawAmount(parsed);
             }
 

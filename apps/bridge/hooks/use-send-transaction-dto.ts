@@ -70,7 +70,6 @@ export function useSendTransactionDto(
       ) {
         // no error
       } else {
-        console.log(e);
       }
     } finally {
       setLoading(false);

@@ -1,10 +1,21 @@
 /** @type {import('next').NextConfig} */
+const { codeInspectorPlugin } = require("code-inspector-plugin");
+
 const config = {
   reactStrictMode: true,
   transpilePackages: ["ui"],
   webpack: (config) => {
     config.resolve.fallback = { fs: false, net: false, tls: false };
-    config.externals.push('pino-pretty', 'lokijs', 'encoding')
+    config.externals.push("pino-pretty", "lokijs", "encoding");
+    config.plugins.push(
+      codeInspectorPlugin({
+        bundler: "webpack",
+        hotKeys: ["ctrlKey", "shiftKey"],
+        showSwitch: true,
+        dev: true,
+        editor: "cursor",
+      })
+    );
 
     return config;
   },
@@ -17,9 +28,9 @@ const config = {
         pathname: "/data/**",
       },
       {
-        protocol: 'https',
-        hostname: 'get.superbridge.app',
-        pathname: '/img/**',
+        protocol: "https",
+        hostname: "get.superbridge.app",
+        pathname: "/img/**",
       },
     ],
   },

@@ -38,7 +38,7 @@ export const useSvmGasBalance = (
 ) => {
   const chain = useChain(chainId);
   const connection = useMemo(() => {
-    const endpoint = chain?.rpcUrls.default.http[0] ?? "";
+    const endpoint = chain?.rpcUrls.default?.http[0] ?? "";
     if (!endpoint) return null;
     return new Connection(endpoint, {
       commitment: "confirmed",

@@ -70,7 +70,7 @@ export function useWagmiConfig() {
       (accum, chain) => ({
         ...accum,
         [chain.id]: fallback(
-          chain.rpcUrls.default.http.map((url) => http(url))
+          chain.rpcUrls.default?.http.map((url) => http(url))
         ),
       }),
       {}

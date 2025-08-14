@@ -9,6 +9,7 @@ import { useInjectedStore } from "@/state/injected";
 
 import { IconCaretRight } from "./icons";
 import { NetworkIcon } from "./network-icon";
+import { ClientOnly } from "./ClientOnly";
 
 export const FromTo = () => {
   const chains = useChains();
@@ -65,7 +66,9 @@ export const FromTo = () => {
           <span
             className={`text-muted-foreground text-xs leading-none block mt-0.5`}
           >
-            {t("from")}
+            <ClientOnly fallback="From">
+              {t("from")}
+            </ClientOnly>
           </span>
           <span className="leading-none font-button">{from?.name}</span>
         </div>
@@ -94,7 +97,9 @@ export const FromTo = () => {
           <span
             className={`text-muted-foreground text-xs leading-none block mt-0.5`}
           >
-            {t("to")}
+            <ClientOnly fallback="To">
+              {t("to")}
+            </ClientOnly>
           </span>
           <span className="leading-none  font-button">{to?.name}</span>
         </div>

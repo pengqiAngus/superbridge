@@ -172,7 +172,6 @@ export const useInitiateBridge = () => {
         addRejectedCallsUpdate(getAddress(evmAddress));
       }
       capabilities.refetch();
-      console.log(e);
       setWaitingForBridgeSignature(false);
       if (e.message.includes("rejected")) {
         return;
