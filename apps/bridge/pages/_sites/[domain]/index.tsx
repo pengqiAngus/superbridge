@@ -31,24 +31,44 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
     deletedAt: null,
     tokensId: null,
     initialFromChainId: 1,
-    initialToChainId: 137,
+    initialToChainId: 56,
     supportsOnRamp: false,
     chains: [
       {
         id: 1,
         name: "Ethereum",
         nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-        rpcUrls: { http: ["https://eth-mainnet.alchemyapi.io/v2/your-key"] },
+        rpcUrls: {
+          default: {
+            http: ["https://eth.merkle.io/"],
+          },
+        },
         testnet: false,
         solana: false,
       },
       {
-        id: 137,
-        name: "Polygon",
-        nativeCurrency: { name: "MATIC", symbol: "MATIC", decimals: 18 },
-        rpcUrls: { http: ["https://polygon-rpc.com"] },
+        id: 56,
+        name: "BSC",
+        nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+        rpcUrls: {
+          default: {
+            http: ["https://bsc-dataseed.binance.org/"],
+          },
+        },
         testnet: false,
         solana: false,
+      },
+      {
+        id: 101,
+        name: "Solana",
+        nativeCurrency: { name: "SOL", symbol: "SOL", decimals: 9 },
+        rpcUrls: {
+          default: {
+            http: ["https://solscan.io"],
+          },
+        },
+        testnet: false,
+        solana: true,
       },
     ],
     deployments: [],

@@ -12,7 +12,6 @@ import { Route } from "./route";
 export const RoutePreview = () => {
   const routes = useBridgeRoutes();
   const route = useSelectedBridgeRoute();
-
   const routeSelectorModal = useModal("RouteSelector");
 
   const validRoutesCount =

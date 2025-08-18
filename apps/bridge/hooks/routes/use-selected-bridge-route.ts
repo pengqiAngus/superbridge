@@ -31,7 +31,7 @@ const useValidRouteIds = (
 
 export const useSelectedBridgeRoute = () => {
   const routes = useBridgeRoutes();
-  const routeId = useConfigState.useRouteId();
+  const routeId = useConfigState?.useRouteId();
   const validRouteIds = useValidRouteIds(routeId);
 
   // take first successful otherwise take first
